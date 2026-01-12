@@ -1,4 +1,4 @@
-import { User as PrismaUser, Prisma } from '@prisma/client'
+import { User as PrismaUser, Prisma } from 'prisma/generated/prisma/client'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { Student } from '@/domain/forum/enterprise/entities/student'
 

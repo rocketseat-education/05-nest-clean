@@ -2,7 +2,7 @@ import {
   Question as PrismaQuestion,
   User as PrismaUser,
   Attachment as PrismaAttachment,
-} from '@prisma/client'
+} from 'prisma/generated/prisma/client'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { QuestionDetails } from '@/domain/forum/enterprise/entities/value-objects/question-details'
 import { Slug } from '@/domain/forum/enterprise/entities/value-objects/slug'

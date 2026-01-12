@@ -1,4 +1,7 @@
-import { Question as PrismaQuestion, Prisma } from '@prisma/client'
+import {
+  Question as PrismaQuestion,
+  Prisma,
+} from 'prisma/generated/prisma/client'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { Question } from '@/domain/forum/enterprise/entities/question'
 import { Slug } from '@/domain/forum/enterprise/entities/value-objects/slug'

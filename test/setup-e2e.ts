@@ -1,18 +1,22 @@
 import { config } from 'dotenv'
 
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from 'prisma/generated/prisma/client'
 import { randomUUID } from 'node:crypto'
 import { execSync } from 'node:child_process'
 import { DomainEvents } from '@/core/events/domain-events'
 import { Redis } from 'ioredis'
 import { envSchema } from '@/infra/env/env'
+import { PrismaPg } from '@prisma/adapter-pg'
 
 config({ path: '.env', override: true })
 config({ path: '.env.test', override: true })
 
 const env = envSchema.parse(process.env)
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
+})
+
 const redis = new Redis({
   host: env.REDIS_HOST,
   port: env.REDIS_PORT,
